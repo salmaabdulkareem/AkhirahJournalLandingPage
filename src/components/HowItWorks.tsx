@@ -1,11 +1,11 @@
-import { Download, UserPlus, Sparkles, Heart } from "lucide-react";
+import { UserPlus, Sparkles, Heart } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: Download,
-    title: "Download the App",
-    description: "Get Akhirah Journal free on iOS or Android. Takes less than a minute.",
+    icon: Sparkles,
+    title: "Open Web App",
+    description: "Access Akhirah Journal directly from your browser on any device.",
   },
   {
     number: "02",
@@ -46,19 +46,19 @@ const HowItWorks = () => {
               {index < steps.length - 1 && (
                 <div className="hidden md:block absolute top-16 left-[60%] w-[80%] h-px bg-gradient-to-r from-primary/40 to-transparent" />
               )}
-              
+
               <div className="relative inline-flex flex-col items-center">
                 {/* Number badge */}
                 <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-gradient-accent text-primary-foreground text-sm font-bold flex items-center justify-center z-10 shadow-glow">
                   {step.number}
                 </div>
-                
+
                 {/* Icon */}
                 <div className="w-24 h-24 rounded-3xl glass-card border-glow flex items-center justify-center mb-6">
                   <step.icon className="w-10 h-10 text-primary" />
                 </div>
               </div>
-              
+
               <h3 className="font-display text-xl font-semibold text-foreground mb-3">
                 {step.title}
               </h3>

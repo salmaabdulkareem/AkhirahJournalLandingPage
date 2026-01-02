@@ -4,7 +4,6 @@ import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import Aspiration from "@/components/Aspiration";
 import Premium from "@/components/Premium";
-import Download from "@/components/Download";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -17,7 +16,6 @@ const Index = () => {
         <HowItWorks />
         <Aspiration />
         <Premium />
-        <Download />
       </main>
       <Footer />
     </div>

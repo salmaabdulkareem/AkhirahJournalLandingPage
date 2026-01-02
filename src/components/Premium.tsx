@@ -1,10 +1,23 @@
-import { useEffect } from "react";
-import { Sparkles, Heart, ShieldCheck } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Sparkles, Heart, ShieldCheck, Mail } from "lucide-react";
 
 const Premium = () => {
+    const [email, setEmail] = useState("");
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    const validateEmail = (e: string) => {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+    };
+
     useEffect(() => {
+        // Load initial email from localStorage
+        const savedEmail = localStorage.getItem('customer_email');
+        if (savedEmail) {
+            setEmail(savedEmail);
+        }
+
         // Check if script already exists to avoid duplicates
-        if (!document.querySelector('script[data-payment_button_id="pl_RydqqZ4NWdDUo6"]')) {
+        if (!document.querySelector('script[data-payment_button_id="pl_RyyUf7QwNNR0rL"]')) {
             const script = document.createElement("script");
             script.src = "https://checkout.razorpay.com/v1/payment-button.js";
             script.async = true;
@@ -16,6 +29,18 @@ const Premium = () => {
             }
         }
     }, []);
+
+    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setEmail(e.target.value);
+    };
+
+    const handleEmailSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (validateEmail(email)) {
+            localStorage.setItem('customer_email', email);
+            setIsSubmitted(true);
+        }
+    };
 
     return (
         <section className="py-24 lg:py-32 relative overflow-hidden bg-secondary/30">
@@ -57,12 +82,45 @@ const Premium = () => {
                         </div>
 
                         <p className="text-lg text-muted-foreground mb-8 max-w-md">
-                            Get lifetime access to all premium features and unlock your complete spiritual journey.
+                            Get lifetime access to all premium features and unlock your Akhirah Journal.
                         </p>
 
+                        {/* Email Entry Field */}
+                        <form onSubmit={handleEmailSubmit} className="w-full max-w-md mb-6 space-y-4 relative z-20">
+                            <div className="relative group">
+                                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/50 group-focus-within:text-primary transition-colors">
+                                    <Mail className="w-5 h-5" />
+                                </div>
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={handleEmailChange}
+                                    placeholder="Enter your email to receive access"
+                                    className="w-full pl-12 pr-6 py-4 rounded-2xl bg-background/50 border border-primary/20 backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-foreground placeholder:text-muted-foreground/50 shadow-inner group-hover:border-primary/40 disabled:opacity-50"
+                                    required
+                                    disabled={isSubmitted}
+                                />
+                            </div>
+
+                            {!isSubmitted && (
+                                <button
+                                    type="submit"
+                                    className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all shadow-glow flex items-center justify-center gap-2 group"
+                                >
+                                    Continue to Payment
+                                    <Sparkles className="w-4 h-4 group-hover:animate-pulse" />
+                                </button>
+                            )}
+                        </form>
+
                         {/* Razorpay Button Container */}
-                        <div className="relative z-10">
-                            <form id="razorpay-form" className="min-h-[50px]">
+                        <div className={`relative z-10 w-full flex flex-col items-center transition-all duration-500 ease-out ${isSubmitted ? 'opacity-100 translate-y-0 h-auto' : 'opacity-0 translate-y-4 h-0 overflow-hidden pointer-events-none'}`}>
+                            {isSubmitted && (
+                                <p className="text-sm text-primary mb-4 animate-fade-in">
+                                    Email saved! You can now proceed to payment.
+                                </p>
+                            )}
+                            <form id="razorpay-form" className="min-h-[50px] flex justify-center">
                                 {/* Script will be injected here */}
                             </form>
                         </div>
